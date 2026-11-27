@@ -1,0 +1,28 @@
+{
+  "name": "blyx-outbox-delivery",
+  "displayName": "Outbox Delivery for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/outbox_delivery.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-outbox-delivery.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "outbox_delivery_start": {
+    "prefix": "outbox_delivery_start",
+    "body": "outbox_delivery_start()",
+    "description": "Outbox Delivery \u00b7 Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID."
+  },
+  "outbox_delivery_step": {
+    "prefix": "outbox_delivery_step",
+    "body": "outbox_delivery_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Outbox Delivery \u00b7 Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID."
+  },
+  "outbox_delivery_command": {
+    "prefix": "outbox_delivery_command",
+    "body": "outbox_delivery_command(${1:snapshot})",
+    "description": "Outbox Delivery \u00b7 Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID."
+  },
+  "outbox_delivery_replay": {
+    "prefix": "outbox_delivery_replay",
+    "body": "outbox_delivery_replay(${1:events}, ${2:values})",
+    "description": "Outbox Delivery \u00b7 Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID."
+  },
+  "Import outbox_delivery": {
+    "prefix": "use_outbox_delivery",
+    "body": "use vendor::outbox_delivery::outbox_delivery;",
+    "description": "Import the installed Outbox Delivery module"
+  }
+}
