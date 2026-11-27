@@ -2,7 +2,9 @@
 
 Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Common redpoll male.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- enqueue 4 commit 4 claim 4 retry 4 claim 4 ack 4
 ## Try the published project
 
 ```sh
-nest demo outbox_delivery@0.1.1
+nest demo outbox_delivery@0.1.2
 blyxc native-run outbox_delivery-demo/main.blyx
 ```
 
-Install with `nest add outbox_delivery@0.1.1` and import `vendor::outbox_delivery::outbox_delivery`.
+Install with `nest add outbox_delivery@0.1.2` and import `vendor::outbox_delivery::outbox_delivery`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

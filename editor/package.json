@@ -2,7 +2,7 @@
   "name": "blyx-outbox-delivery",
   "displayName": "Outbox Delivery for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID.",
   "license": "MIT",
   "engines": {
