@@ -8,6 +8,9 @@ Data systems and queues · framework · 0.1.2
 
 Framework bird: Common redpoll male.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-outbox-delivery](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-outbox-delivery.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-outbox-delivery)
+
 ## Drive the workflow
 
 Start with `outbox_delivery_start()`. For each event call `outbox_delivery_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `outbox_delivery_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
