@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use outbox_delivery;
+
+pub fn outbox_delivery_verify_install() -> i64 {
+    let mut state = outbox_delivery_start();
+    state = outbox_delivery_step(state, "enqueue", 4.0);
+    if (outbox_delivery_command(state)) != "persist_message" { return 1; }
+    state = outbox_delivery_step(state, "commit", 4.0);
+    if (outbox_delivery_command(state)) != "notify_worker" { return 2; }
+    state = outbox_delivery_step(state, "claim", 4.0);
+    if (outbox_delivery_command(state)) != "send_message" { return 3; }
+    state = outbox_delivery_step(state, "retry", 4.0);
+    if (outbox_delivery_command(state)) != "notify_worker" { return 4; }
+    state = outbox_delivery_step(state, "claim", 4.0);
+    if (outbox_delivery_command(state)) != "send_message" { return 5; }
+    state = outbox_delivery_step(state, "ack", 4.0);
+    if (outbox_delivery_command(state)) != "mark_delivered" { return 6; }
+    if (len(outbox_delivery_step([], "bad", 0.0))) != 0 { return 7; }
+    if (outbox_delivery_command(outbox_delivery_step(outbox_delivery_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(outbox_delivery_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "enqueue");
+    events = args_push(events, "commit");
+    events = args_push(events, "claim");
+    events = args_push(events, "retry");
+    events = args_push(events, "claim");
+    events = args_push(events, "ack");
+    if (outbox_delivery_command(outbox_delivery_replay(events, [4, 4, 4, 4, 4, 4]))) != "mark_delivered" { return 10; }
+    let branch_0 = outbox_delivery_step([0, 0, 0], "enqueue", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && outbox_delivery_command(branch_0) == "persist_message") != true { return 11; }
+    let branch_1 = outbox_delivery_step([1, 0, 0], "commit", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && outbox_delivery_command(branch_1) == "notify_worker") != true { return 12; }
+    let branch_2 = outbox_delivery_step([1, 0, 0], "rollback", 0.0);
+    if (at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && outbox_delivery_command(branch_2) == "discard") != true { return 13; }
+    let branch_3 = outbox_delivery_step([2, 0, 0], "claim", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && outbox_delivery_command(branch_3) == "send_message") != true { return 14; }
+    let branch_4 = outbox_delivery_step([3, 0, 0], "retry", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && outbox_delivery_command(branch_4) == "notify_worker") != true { return 15; }
+    let branch_5 = outbox_delivery_step([3, 0, 0], "ack", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && outbox_delivery_command(branch_5) == "mark_delivered") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn outbox_delivery_check_name(code: i64) -> str {
+    if code == 1 { return "enqueue 4.0: persist_message"; }
+    if code == 2 { return "commit 4.0: notify_worker"; }
+    if code == 3 { return "claim 4.0: send_message"; }
+    if code == 4 { return "retry 4.0: notify_worker"; }
+    if code == 5 { return "claim 4.0: send_message"; }
+    if code == 6 { return "ack 4.0: mark_delivered"; }
+    if code == 7 { return "len(outbox_delivery_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "outbox_delivery_command(outbox_delivery_step(outbox_delivery_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(outbox_delivery_replay(args_new(), [1]))"; }
+    if code == 10 { return "outbox_delivery_command(outbox_delivery_replay(events, [4, 4, 4, 4, 4, 4]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && outbox_delivery_command(branch_0) == \"persist_message\""; }
+    if code == 12 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && outbox_delivery_command(branch_1) == \"notify_worker\""; }
+    if code == 13 { return "at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && outbox_delivery_command(branch_2) == \"discard\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && outbox_delivery_command(branch_3) == \"send_message\""; }
+    if code == 15 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && outbox_delivery_command(branch_4) == \"notify_worker\""; }
+    if code == 16 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && outbox_delivery_command(branch_5) == \"mark_delivered\""; }
+    ""
+}
