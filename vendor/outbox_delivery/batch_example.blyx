@@ -1,0 +1,13 @@
+use std::cli;
+use outbox_delivery;
+use batch;
+
+fn main() {
+    let first = outbox_delivery_replay_chunk(outbox_delivery_start(), args_push(args_push(args_new(), "enqueue"), "unrecognized"), [4.0, 0]);
+    let checkpoint = outbox_delivery_resume(first);
+    let tail = outbox_delivery_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "commit"), "claim"), "retry"), "claim"), "ack"), [4.0, 4.0, 4.0, 4.0, 4.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(outbox_delivery_command(checkpoint));
+    println!(outbox_delivery_command(outbox_delivery_resume(tail)));
+}
