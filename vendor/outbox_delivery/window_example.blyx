@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use outbox_delivery;
+
+fn main() {
+    let initial = outbox_delivery_cursor();
+    let first = outbox_delivery_replay_window(initial, 0, args_push(args_new(), "enqueue"), [4.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "enqueue"), "commit"), "claim"), "retry"), "claim"), "ack");
+    let values = [4.0, 4.0, 4.0, 4.0, 4.0, 4.0];
+    let finished = outbox_delivery_replay_window(first, 0, remaining, values);
+    let repeated = outbox_delivery_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(outbox_delivery_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
